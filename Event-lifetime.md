@@ -121,11 +121,34 @@ public void handleSingleMessage(LiveClient client, WebcastResponse.Message messa
     }
 ```
 
+## TikTokEventObserver
+ mapped event was send to `TikTokEventObserver` class by using `tikTokEventHandler.publish()` method 
+ this is the last step 
 
 
+```java
+    private final Map<Class<?>, Set<EventConsumer>> events;
+
+    public void publish(LiveClient tikTokLiveClient, TikTokEvent tikTokEvent) {
+        if (events.containsKey(TikTokEvent.class)) {
+            var handlers = events.get(TikTokEvent.class);
+            for (var handle : handlers) {
+                handle.onEvent(tikTokLiveClient, tikTokEvent);
+            }
+        }
 
 
-
+        if (!events.containsKey(tikTokEvent.getClass())) {
+            return;
+        }
+        var handlers = events.get(tikTokEvent.getClass());
+        for (var handler : handlers) {
+            handler.onEvent(tikTokLiveClient, tikTokEvent);
+        }
+    }
+```
+this method is getting class of `tikTokEvent` object and is checking if there was registered some eventhandlers on this class
+if so `handler.onEvent(tikTokLiveClient, tikTokEvent);` handler is triggered and that's it
 
 
 
