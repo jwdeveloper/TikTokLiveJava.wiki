@@ -158,6 +158,19 @@ public void handleSingleMessage(LiveClient client, WebcastResponse.Message messa
 ## TikTokEventObserver
  mapped event was send to `TikTokEventObserver` class by using `tikTokEventHandler.publish()` method 
  this is the last step 
+ From the example code that was showed at the beggining of articule
+```java 
+.onGift((liveClient, event) ->
+                {
+                    System.out.println("hello world");
+                })
+``` 
+has been registed to `events` map in way 
+
+```java 
+
+events.put(TikTokGiftEvent.class, (liveclient,event) -> { System.out.printLine("hello world")});
+```
 
 
 ```java
