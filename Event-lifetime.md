@@ -121,6 +121,31 @@ public void handleSingleMessage(LiveClient client, WebcastResponse.Message messa
     }
 ```
 
+## TikTokMessageHandlerRegistration
+ In this class all the mapping handlers are registered, here you can see some of them
+```java
+
+    public void init() {
+
+        //ConnectionEvents events
+        registerMapping(WebcastControlMessage.class, this::handleWebcastControlMessage);
+
+        //Room status events
+        registerMapping(WebcastLiveIntroMessage.class, roomInfoHandler::handleIntro);
+        registerMapping(WebcastRoomUserSeqMessage.class, roomInfoHandler::handleUserRanking);
+
+        registerMapping(WebcastCaptionMessage.class, TikTokCaptionEvent.class);
+
+        //User Interactions events
+        registerMapping(WebcastChatMessage.class, TikTokCommentEvent.class);
+        registerMappings(WebcastLikeMessage.class, this::handleLike);
+        registerMappings(WebcastGiftMessage.class, giftHandler::handleGift);
+        registerMapping(WebcastSocialMessage.class, socialHandler::handle);
+        registerMappings(WebcastMemberMessage.class, this::handleMemberMessage);
+     }
+```
+
+
 ## TikTokEventObserver
  mapped event was send to `TikTokEventObserver` class by using `tikTokEventHandler.publish()` method 
  this is the last step 
