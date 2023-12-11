@@ -1,4 +1,13 @@
-In this articule you will learn how does TikTok data is translated into events 
+In this articule you will learn what happends under the hood when you are using this example code
+
+```java
+     TikTokLive.newClient("test")
+                .onGift((liveClient, event) ->
+                {
+                    System.out.println("hello world");
+                }).buildAndConnect();
+```
+
 
 ## TikTokWebSocketListener
 Initialy library runs webosocket client that listen for incoming data from tiktok. Data is coming in the binary format.
@@ -173,7 +182,8 @@ public void handleSingleMessage(LiveClient client, WebcastResponse.Message messa
     }
 ```
 this method is getting class of `tikTokEvent` object and is checking if there was registered some eventhandlers on this class
-if so `handler.onEvent(tikTokLiveClient, tikTokEvent);` handler is triggered and that's it
+if so `handler.onEvent(tikTokLiveClient, tikTokEvent);` handler is triggered
+so as final result you will see **"Hello world"** message in your console, that's it
 
 
 
