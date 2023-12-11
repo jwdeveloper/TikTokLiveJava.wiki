@@ -102,21 +102,21 @@ Each message is processed by method `handleSingleMessage`
 
 ```java
 public void handleSingleMessage(LiveClient client, WebcastResponse.Message message) throws Exception {
-        var messageClassName = message.getMethod();
-        if (!handlers.containsKey(messageClassName)) {
-            tikTokEventHandler.publish(client, new TikTokWebsocketUnhandledMessageEvent(message));
+        var messageClassName = message.getMethod(); //getting message name, for example WebcastGiftEvent
+        if (!handlers.containsKey(messageClassName)) {  //checking if mapping handler was registered for message name
+            tikTokEventHandler.publish(client, new TikTokWebsocketUnhandledMessageEvent(message)); //if there is no handler, fire TikTokWebsocketUnhandledMessageEvent
             return;
         }
-        var handler = handlers.get(messageClassName);
+        var handler = handlers.get(messageClassName); //getitng handler
         var stopwatch = new Stopwatch();
-        stopwatch.start();
-        var events = handler.handle(message.getPayload().toByteArray());
+        stopwatch.start();     
+        var events = handler.handle(message.getPayload().toByteArray()); //handle mapping
         var handlingTimeInMs = stopwatch.stop();
-        var metadata = new MessageMetaData(Duration.ofNanos(handlingTimeInMs));
+        var metadata = new MessageMetaData(Duration.ofNanos(handlingTimeInMs)); //creating mapping metdataobject
 
-        for (var event : events) {
-            tikTokEventHandler.publish(client, new TikTokWebsocketMessageEvent(message, event, metadata));
-            tikTokEventHandler.publish(client, event);
+        for (var event : events) {   //mapping handler might map TikTok message to more then one events, thats way there is a list
+            tikTokEventHandler.publish(client, new TikTokWebsocketMessageEvent(message, event, metadata)); // for every mapped message there is triggered TikTokWebsocketMessageEvent 
+            tikTokEventHandler.publish(client, event); //fire actual event, for example WebcastGiftMessage, was mapped to TikTokGiftEvent
         }
     }
 ```
