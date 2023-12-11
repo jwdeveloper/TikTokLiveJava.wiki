@@ -1,6 +1,6 @@
 ### About
 
-TikTokLive java was created bacause TikTok dose not provide offical API for lives. That means library itself
+TikTokLive java was created because TikTok dose not provide offical API for lives. That means library itself
 will be never up to date with tiktok and might interprete some things differently
 
 
