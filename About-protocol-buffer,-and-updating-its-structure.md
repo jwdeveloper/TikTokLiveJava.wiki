@@ -1,5 +1,6 @@
 TikTok sends events data in the protocolbuffer format so it's very important how does it works
 
+[Protocol Buffer documentation](https://protobuf.dev/getting-started/javatutorial/)
 
 All the protocolbuffer definitions and classes are location in the `API` module of project
 
