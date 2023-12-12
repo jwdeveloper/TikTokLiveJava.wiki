@@ -1,3 +1,6 @@
+_If you manage your own event and you think it will add value to `TikTokJava` community_
+_I really encourge you to contribute and merge your code to library :)_
+
 Nomencrature
  - `Message` is packet of data send by Tiktok in protocol buffer format, for example `WebcastGiftMessage`
  - `Event`   is object created by TikTokLiveJava, for example `TikTokGiftEvent`
