@@ -52,16 +52,20 @@ so we can use `mapper.webcastObjectToEvent()`
 
 ```java
 
-TikTokLive.newClient("test")
+      TikTokLive.newClient("test")
                 .onMapping(mapper ->
                 {
-                    mapper.webcastObjectToEvent(WebcastChatMessage.class, chatMessage ->
-                    {
-                        var language = chatMessage.getContentLanguage();
-                        var userName = chatMessage.getUser().getNickname();
-                        var message = chatMessage.getContent();
-                        return new CustomChatEvent(language, userName, message);
-                    });
+                      mapper.forMessage(WebcastChatMessage.class)
+                            .onMapping((inputBytes, messageName, mapperHelper) ->
+                            {
+                                System.out.println("onMapping mapping: " + messageName);
+                                var message = mapperHelper.bytesToWebcastObject(inputBytes, WebcastChatMessage.class);
+                                var language = chatMessage.getContentLanguage();
+                                var userName = chatMessage.getUser().getNickname();
+                                var content= chatMessage.getContent();
+                                var event = new CustomChatEvent(language, userName, content);
+                                return MappingResult.of(message, event);
+                            })
                 }).buildAndConnect();
 ```
 
@@ -75,13 +79,18 @@ then with
 and display it to console so you will see how does it looks like
 ```java
 
-         mapper.bytesToEvent("WebcastBottomMessage",bytes ->
-                    {
-                        //displaying unknown messages from tiktok
-                        var structure = ProtocolUtils.getProtocolBufferStructure(bytes);
-                        System.out.println(structure.toJson());
-                        return new TikTokErrorEvent(new RuntimeException("Message not implemented"));
-                    });
+              mapper.forMessage("WebcastMemberMessage")
+                     .onBeforeMapping((inputBytes, messageName, mapperHelper) ->
+                     {
+                                if (mapperHelper.isMessageHasProtoClass(messageName)) {
+                                    var messageObject = mapperHelper.bytesToWebcastObject(inputBytes, messageName);
+                                    //    System.out.println(mapperHelper.toJson(messageObject));
+                                } else {
+                                    var structure = mapperHelper.bytesToProtoBufferStructure(inputBytes);
+                                    //     System.out.println(structure.toJson());
+                                }
+                                return inputBytes;
+                   });
 ```
 
 
@@ -117,13 +126,17 @@ and make `onMapping` that will returns your event object for some tiktok `messag
                 })
                 .onMapping(mapper ->
                 {
-                    mapper.webcastObjectToEvent(WebcastChatMessage.class, chatMessage ->
-                    {
-                        var language = chatMessage.getContentLanguage();
-                        var userName = chatMessage.getUser().getNickname();
-                        var message = chatMessage.getContent();
-                        return new CustomChatEvent(language, userName, message);
-                    });
+              mapper.forMessage("WebcastMemberMessage")
+                    .onMapping((inputBytes, messageName, mapperHelper) ->
+                            {
+                                System.out.println("onMapping mapping: " + messageName);
+                                var message = mapperHelper.bytesToWebcastObject(inputBytes, WebcastChatMessage.class);
+                                var language = message.getContentLanguage();
+                                var userName = message.getUser().getNickname();
+                                var content = message.getContent();
+                                var event = new CustomChatEvent(language, userName, content);
+                                return MappingResult.of(message, event);
+                            })
                 }).buildAndConnect();
 
     }
