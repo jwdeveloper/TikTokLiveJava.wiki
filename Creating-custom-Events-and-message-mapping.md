@@ -120,7 +120,7 @@ and make `onMapping` that will returns your event object for some tiktok `messag
 
  public static void main(String[] args) {
         TikTokLive.newClient("test")
-                .onCustomEvent(CustomChatEvent.class, (liveClient, event) ->
+                .onEvent(CustomChatEvent.class, (liveClient, event) ->
                 {
                     System.out.println("hello world!");
                 })
